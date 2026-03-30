@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Noor ❤️</title>
+
+<style>
+body{margin:0;background:black;color:white;font-family:sans-serif;overflow:hidden}
+
+/* صفحات */
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+.show{display:flex}
+
+/* زر */
+button{
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+margin-top:20px;
+box-shadow:0 0 20px red;
+}
+
+/* مشغل الفيديو الخلفي المخفي */
+#bg-video-container {
+position: fixed;
+top: 0;
+left: 0;
+width: 1px;
+height: 1px;
+opacity: 0;
+z-index: -1;
+}
+
+/* قلب */
+.heart{position:relative;width:100vw;height:100vh}
+.small{position:absolute;font-size:8px;color:#ff2e63}
+
+/* نص القلب */
+.center-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:28px;
+text-align:center;
+text-shadow:0 0 20px red;
+opacity:0;
+transition:1.5s;
+}
+
+/* النص */
+.text-box{
+width:85%;
+height:55vh;
+overflow:auto;
+font-size:18px;
+line-height:2;
+text-align:justify;
+margin-top:130px;
+}
+
+/* نبض النص */
+@keyframes beat{
+0%{transform:scale(1)}
+50%{transform:scale(1.03)}
+100%{transform:scale(1)}
+}
+.beat{animation:beat 1.2s infinite}
+
+/* قلوب */
+.fall{
+position:absolute;
+top:-30px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0}
+}
+
+video{
+width:90%;
+max-width:500px;
+border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg-video-container">
+    <video id="bgVideo" loop preload="auto">
+        <source src="ffr.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div id="entry" onclick="startApp()" style="position:fixed;width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:black;z-index:100;">
+<div style="padding:20px 40px;border:2px solid red;border-radius:50px;box-shadow:0 0 30px red;cursor:pointer;">
+💖 Open Your Gift 💖
+</div>
+</div>
+
+<div class="screen" id="p1">
+<div class="heart" id="heart"></div>
+
+<div class="center-text" id="centerText">
+I love you, my princess of my heart ❤️
+</div>
+
+<button id="nextBtn" style="display:none; position:absolute; bottom:40px;">
+💌 My words
+</button>
+</div>
+
+<div class="screen" id="p2">
+<div class="text-box" id="textBox"></div>
+<button id="videoBtn" style="display:none;">🎬 Show Video</button>
+</div>
+
+<div class="screen" id="p3">
+<video id="mainVideo" controls playsinline>
+<source src="1000014793.mp4" type="video/mp4">
+</video>
+</div>
+
+<script>
+
+const bgVideo = document.getElementById('bgVideo');
+const mainVideo = document.getElementById('mainVideo');
+
+/* تشغيل الموسيقى الخلفية من الفيديو */
+function startMusic(){
+    if(bgVideo) bgVideo.play().catch(e => console.log("Audio play failed"));
+}
+
+/* إيقاف الموسيقى الخلفية */
+function stopMusic(){
+    if(bgVideo) bgVideo.pause();
+}
+
+/* تشغيل التطبيق */
+function startApp(){
+document.getElementById('entry').style.display='none';
+show('p1');
+startMusic(); // 🔥 تشغيل الفيديو كموسيقى
+drawHeart();
+fallHearts();
+}
+
+/* تنقل */
+function show(id){
+document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+}
+
+/* رسم القلب */
+function drawHeart(){
+let heart=document.getElementById('heart');
+let centerText=document.getElementById('centerText');
+let nextBtn=document.getElementById('nextBtn');
+let t=0;
+
+let cx=innerWidth/2;
+let cy=innerHeight/2;
+let scale=Math.min(innerWidth,innerHeight)/45;
+
+let inter=setInterval(()=>{
+if(t>=Math.PI*2){
+clearInterval(inter);
+centerText.style.opacity=1;
+nextBtn.style.display='block';
+return;
+}
+
+let x=16*Math.pow(Math.sin(t),3);
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+
+let el=document.createElement('div');
+el.className='small';
+el.innerText='I love you ❤️';
+
+el.style.left=(cx+x*scale)+'px';
+el.style.top=(cy-y*scale)+'px';
+
+heart.appendChild(el);
+t+=0.03;
+},20);
+}
+
+/* ✍️ النص */
+const textContent = `
+في محراب عينيكِ: نبض لا يهدأ
+
+أنتِ يا أميرة قلبي، لستِ مجرد عابر سبيل في دنياي، بل أنتِ المستقر والوطن. أحبك بطريقة لا يمكن وصفها بالكلمات فقط، بل تُشعر وتُعاش في كل شهيق وزفير. وجودك في حياتي غيّر كل شيء، جعل الأيام أجمل، واللحظات أعمق، والمشاعر أصدق. أحبك لأنك النور الذي يضيء قلبي، ولأنك السلام الذي أبحث عنه في كل مرة تضيق بي سبل الحياة.
+
+أنتِ ليست مجرد حب، أنتِ حياة كاملة، إحساس لا ينتهي، وأجمل قصة أعيشها وتعيش فيّ. حين أنظر إليكِ، أرى مستقبلي يبتسم لي من بين جفنيكِ، وأشعر أن الزمان قد توقف عند لحظة لقائنا الأولى، تلك اللحظة التي أدركت فيها أن قلبي لم يعد ملكي، بل أصبح أمانة بين يديكِ.
+سيمفونية المشاعر العميقة
+
+الحب معكِ ليس مجرد عاطفة عابرة، إنه التزام بالروح قبل الجسد. هو أن أستيقظ كل يوم وأنا أبحث عن وجهك في ملامح الصباح، وأن أنام وأنا أرتل اسمك كتميمة تحميني من كوابيس الغياب. إنني غارق في تفاصيلكِ الصغيرة؛ في طريقة ضحكتكِ التي تعيد ترتيب الفوضى في داخلي، وفي نبرة صوتكِ التي تهدئ عواصف قلقي.
+
+هل تعلمين ما معنى أن يذوب كيان رجل في تفاصيل امرأة؟ معناه أن يصبح عطركِ هو أكسجيني، وأن تصبح كلماتكِ هي دستوري الذي أعيش به. أحبكِ في صمتكِ قبل كلامكِ، وفي غضبكِ قبل رضاكِ. أنتِ الوحيدة التي استطاعت أن تقتحم حصوني وتسكن أعماق روحي دون استئذان، لتصبحي الآمرة الناهية في مملكة مشاعري.
+الغيرة.. نارٌ مقدسة في معبد الحب
+
+ولأنني أحبكِ بهذا القدر الهائل، ولأنكِ النعمة التي أخاف زوالها، ولدت في صدري تلك الغيرة المجنونة. الغيرة يا حبيبتي ليست شكاً فيكِ، بل هي طمع فيكِ. أنا رجل أناني جداً عندما يتعلق الأمر بكِ؛ أريد أن أحتكر نظراتكِ، وابتساماتكِ، وحتى ذرات الهواء التي تتنفسينها.
+
+أغار عليكِ من الغريب الذي قد تلمح عيناه جمالكِ صدفة، وأغار من الصديق الذي يشارككِ لحظة ضحك عابرة. بل إنني، في ذروة جنوني، أغار عليكِ من مرآتكِ التي تملأ عينيها بحسنكِ كل صباح، وأغار من وسادتكِ التي تلامس وجنتكِ في المساء. هذه الغيرة هي الضريبة التي أدفعها مقابل حبكِ العظيم؛ هي النار التي تحرس حبنا من البرود، والبركان الذي يثور ليعلن للعالم أنكِ لي، ولي وحدي.
+
+    "الغيرة في الحب كالماء للزرع؛ قليلها يحيي وكثيرها يغرق، وأنا معكِ أعيش في فيضان من العاطفة لا يهدأ."
+
+أنتِ السلام في زمن الفوضى
+
+في هذا العالم الموحش، أجد في حضنكِ الملاذ. أحبك لأنك تجعلينني أشعر أنني لست وحدي، وأن هناك قلباً يفهمني دون أن أتكلم. بلمسة واحدة من يدكِ، تتلاشى كل همومي، وبكلمة "أحبك" منكِ، أشعر أنني أملك الكون وما فيه. لقد علمتني كيف يكون الحب تضحية، وكيف يكون الصبر عبادة، وكيف يكون الوفاء عهداً غليظاً لا ينقطع.
+
+أنتِ القصيدة التي لم يكتبها شاعر، واللوحة التي عجز عنها الرسامون. أنتِ اللحن الذي يعزف على أوتار قلبي في ساعات الليل المتأخرة. كلما حاولت أن أكتب عنكِ، شعرت بفقر مفرداتي، فكيف للغة محدودة الحروف أن تصف حباً لا حدود له؟
+عهد الأبدية
+
+سأبقى أحبكِ مهما طال الزمان أو قصر. سأظل ذلك الرجل الذي يرى فيكِ طفلته المدللة، ومليكته المتوجة، وصديقته الصدوقة. سأحارب العالم من أجل بقائكِ بجانبي، وسأبني لكِ من أضلعي بيتاً يحميكِ من غدر الأيام.
+
+أريدكِ أن تعلمي أن غيابكِ ولو للحظة يجعل الوقت باهتاً، والأماكن خالية، والحياة بلا طعم. أنتِ النبض الذي يحييني، والأمل الذي يدفعني للأمام. أحبكِ ليس لأنكِ جميلة (رغم أنكِ أجمل نساء الأرض في عيني)، بل أحبكِ لأنكِ أنتِ، بنقائكِ، بصدقكِ، وبكل تناقضاتكِ التي تجعلكِ فريدة ولا تتكرر.`;
+
+/* انتقال لصفحة النص */
+document.getElementById('nextBtn').onclick=()=>{
+show('p2');
+document.getElementById('textBox').innerText=textContent;
+
+setTimeout(()=>{
+document.getElementById('textBox').classList.add('beat');
+document.getElementById('videoBtn').style.display='block';
+},3000);
+};
+
+/* انتقال لصفحة الفيديو النهائي */
+document.getElementById('videoBtn').onclick=()=>{
+stopMusic(); // 🔥 توقف فيديو الخلفية
+show('p3');
+mainVideo.play(); // تشغيل الفيديو النهائي تلقائياً
+};
+
+/* تأثير القلوب المتساقطة */
+function fallHearts(){
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='fall';
+h.innerText='💖';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(3+Math.random()*3)+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+}
+
+</script>
+
+</body>
+</html>
